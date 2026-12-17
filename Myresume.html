@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>個人履歷表</title>
+  <title>個人履歷表 - 吳旻臻</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
+      font-family: Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
       background-color: #f9f9f9;
       padding: 20px;
+      color: #222;
     }
     .resume-container {
       max-width: 800px;
@@ -16,7 +17,7 @@
       background-color: #fff;
       padding: 30px;
       border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
     .photo {
       width: 120px;
@@ -33,9 +34,12 @@
       color: #333;
       margin-top: 30px;
       margin-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 5px;
     }
     p {
       margin: 5px 0;
+      line-height: 1.6;
     }
     .contact-info {
       margin-bottom: 20px;
@@ -51,26 +55,39 @@
       border: none;
       border-radius: 5px;
       cursor: pointer;
+      font-size: 14px;
     }
     button:hover {
       background-color: #028484;
+    }
+    @media print {
+      body {
+        background-color: #fff;
+        padding: 0;
+      }
+      .resume-container {
+        box-shadow: none;
+        padding: 0;
+      }
+      .button-container {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
   <div class="resume-container" id="resume">
     <!-- 照片 -->
-    <div style="text-align:center;">
+    <div style="text-align: center;">
       <img src="https://love07280806-boop.github.io/resume251130/IMG/IMG_0452_2.jpg.jpeg" alt="我的照片" class="photo">
     </div>
 
     <!-- 基本資料 -->
     <h1>吳旻臻</h1>
     <div class="contact-info">
-      <p>Email: <a href="mailto:114031089@live.asia.edu.tw">114031089@live.asia.edu.tw</a></p>
-      <!-- 電話已隱藏 -->
-      <!-- <p>電話: 09xxxxxxxx</p> -->
-      <p>學歷: 亞洲大學 經營管理系</p>
+      <p><strong>學號：</strong>114031089</p>
+      <p><strong>學歷：</strong>亞洲大學 經營管理系</p>
+      <p><strong>Email：</strong><a href="mailto:114031089@live.asia.edu.tw">114031089@live.asia.edu.tw</a></p>
     </div>
 
     <!-- 經歷 -->
@@ -92,23 +109,9 @@
     </div>
   </div>
 
-  <!-- jsPDF CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     function downloadPDF() {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-
-      const resume = document.getElementById('resume');
-
-      doc.html(resume, {
-        callback: function(doc) {
-          doc.save('履歷表.pdf');
-        },
-        x: 10,
-        y: 10,
-        width: 180
-      });
+      window.print();
     }
   </script>
 </body>
